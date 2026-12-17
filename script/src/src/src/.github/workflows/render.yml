@@ -1,0 +1,38 @@
+name: Render Chibi 3D Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil Kode Studio
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python & Pembuat Suara
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate Suara Narator Indonesia
+        run: |
+          pip install edge-tts
+          python script/generate_audio.py
+
+      - name: Siapkan Mesin Video 3D (Node.js)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instal Library Remotion & Three.js
+        run: npm install
+
+      - name: Render Video MP4 Sinematik
+        run: npx remotion render src/index.ts ChibiVideo out/video.mp4 --gl=angle
+
+      - name: Simpan Hasil Video untuk Diunduh
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-video-chibi-3d
+          path: out/video.mp4
