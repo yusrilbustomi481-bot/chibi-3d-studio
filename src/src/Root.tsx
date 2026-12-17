@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Main3DVideo } from "./src/Scene3D";
-import timelineData from "../../../public/audio/timeline.json";
+import timelineData from "../../public/audio/timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   const fps = 30;
