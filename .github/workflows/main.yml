@@ -26,7 +26,7 @@ jobs:
           node-version: "20"
 
       - name: Instal Library Remotion & Three.js
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Render Video MP4 Sinematik
         run: npx remotion render src/index.ts ChibiVideo out/video.mp4 --gl=angle
